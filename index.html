@@ -709,7 +709,7 @@ footer{text-align:center;font-size:12px;color:var(--mu);padding:36px 0 56px;back
 <footer>主催：結び ／ 企画：つっちー</footer>
 <script>
 (function(){
-var REF='';try{var q=new URLSearchParams(location.search).get('ref');if(q){REF=q.slice(0,100);try{localStorage.setItem('mref',REF)}catch(e){}}else{try{REF=localStorage.getItem('mref')||''}catch(e){}}}catch(e){}
+var REF='';try{var q=new URLSearchParams(location.search).get('ref');var RA={ueno:'上野ひかり',hikari:'上野ひかり'};if(q&&RA[q.toLowerCase()])q=RA[q.toLowerCase()];if(q){REF=q.slice(0,100);try{localStorage.setItem('mref',REF)}catch(e){}}else{try{REF=localStorage.getItem('mref')||''}catch(e){}}}catch(e){}
 var PROMO='',PROMOS={tc27free:{'11/27 講演会':0,'11/27 講演会＋懇親会セット':5000}};try{var pq=new URLSearchParams(location.search).get('p');if(pq&&PROMOS[pq]){PROMO=pq;try{sessionStorage.setItem('mpromo',pq)}catch(e){}}else{try{var ps=sessionStorage.getItem('mpromo');if(ps&&PROMOS[ps])PROMO=ps}catch(e){}}}catch(e){}
 var REFOFF={'藤本まどか':500,'渡辺真緒':1000,'上野ひかり':750};var ROFF=REFOFF[REF.replace(/[\s　]/g,'')]||0;if(REF){var ri=document.getElementById('referrer');ri.value=REF;var rn=document.getElementById('refnote');rn.textContent=REF+' さんからのご紹介'+(ROFF?'（紹介割：1人'+ROFF+'円オフ）':'');rn.hidden=false;}
 var POST27=Date.now()>=Date.parse('2026-11-27T22:00:00+09:00');if(POST27){document.documentElement.classList.add('post27');document.querySelectorAll('.pre27').forEach(function(e){e.remove()})}else{document.querySelectorAll('.post27only').forEach(function(e){e.remove()})}
