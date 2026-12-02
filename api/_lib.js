@@ -144,6 +144,34 @@ async function zoomMail(to, name) {
 <p>当日お会いできるのを楽しみにしています。</p><p>つっちー（結び）</p></div>`, [NOTIFY_TO]);
 }
 
+// 11/27講演会のアーカイブ（アーカイブのみ購入）：支払い確認後にYouTubeのURLを自動で送る（1回だけ）
+const ARCH1127_URL = "https://youtube.com/watch?v=-q7l9bw3zdI";
+const has1127Arch = (labels) => String(labels || "").split(" / ").some((l) => l.includes("11/27") && l.includes("アーカイブ視聴"));
+async function send1127Archive(s) {
+  const m = s.metadata || {};
+  if (m.arch1127_sent === "yes" || !has1127Arch(m.plans)) return;
+  if ((s.created || 0) * 1000 < new Date("2026-12-01T00:00:00+09:00").getTime()) return; // それ以前の購入者には手動で送付済み
+  await stripe("POST", "checkout/sessions/" + encodeURIComponent(s.id), { "metadata[arch1127_sent]": "yes" });
+  const to = [s.customer_email || (s.customer_details && s.customer_details.email)].concat(m.pair_email ? [m.pair_email] : []).filter(Boolean);
+  if (to.length) await archive1127Mail(to, m.name || "");
+}
+async function archive1127Mail(to, name) {
+  return sendMail(to, "【アーカイブのご案内】11/27 村主悠真 講演会",
+    `<div style="font-family:sans-serif;line-height:1.9;color:#2a2f3a;max-width:560px">
+<p>${esc(name)} 様</p>
+<p>こんにちは、つっちーです。<br>お申し込みいただき、ありがとうございます。お支払いを確認しました。<br>11/27 村主悠真 講演会のアーカイブをお届けします。</p>
+<div style="border:2px solid #b8963e;background:#fbf8f1;padding:16px 20px;margin:16px 0">
+<b>▼ アーカイブはこちら</b><br>
+<a href="${ARCH1127_URL}" style="display:inline-block;margin-top:10px;background:#16305a;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">アーカイブを見る</a><br>
+<small>${ARCH1127_URL}</small>
+</div>
+<p>※ このURLは、ご購入いただいた方だけのご案内です。ほかの方への共有はご遠慮ください。</p>
+<p>AI・お金・世界の動き、そして恋愛やパートナーシップまで。村主さんが「時代の構造」から読み解いた2時間です。<br>聞いて終わりにせず、気づいたことを一つでも行動に移してみてください。</p>
+<p><b>■ 12/21（月）は、冬の講演シリーズ最終回「虚点」</b><br>見えてきた時代の流れを、自分の仕事・お金・人間関係にどう落とし込むか。村主悠真×つっちーの対談と、仲間との交流の時間です。<br>年明けからは、村主さんに直接会える機会がぐっと減ります。会場は残りわずかです。</p>
+<div style="text-align:center;margin:18px 0"><a href="${SITE}" style="display:inline-block;background:#b8963e;color:#fff;text-decoration:none;padding:12px 26px;border-radius:2px;font-weight:bold">12/21 虚点の詳細・お申し込み</a><br><small>${SITE}</small></div>
+<p>つっちー（結び）</p></div>`, [NOTIFY_TO]);
+}
+
 // 決済済みかStripeに確認して、済んでいればDBに記録
 async function confirmSession(sessionId) {
   const s = await stripe("GET", "checkout/sessions/" + encodeURIComponent(sessionId));
@@ -151,6 +179,7 @@ async function confirmSession(sessionId) {
   await rpc("adm_mark_paid", { p_session: sessionId });
   await sendArchive(s).catch(() => {});
   await sendZoom(s).catch(() => {});
+  await send1127Archive(s).catch(() => {});
   return true;
 }
 

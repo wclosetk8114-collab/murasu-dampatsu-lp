@@ -112,7 +112,9 @@ module.exports = async (req, res) => {
   try {
     const rem = await remaining();
     const full = plans.filter((p) => (NEEDS[p] || []).some((k) => rem[k] < need));
-    if (full.length) return res.status(409).json({ error: "full", plans: full, remaining: rem });
+    // 上野ひかりさんの紹介（?ref=上野ひかり／紹介者欄）からは、満席でも会場で受け付ける
+    const vipRef = /上野ひかり/.test(String((b.ref_code || "") + (b.referrer || "")).replace(/[\s　]/g, ""));
+    if (full.length && !vipRef) return res.status(409).json({ error: "full", plans: full, remaining: rem });
   } catch {}
   // 紹介特典：支払い済みの人を2人以上紹介した人は11/27講演会が無料（ページには書かない）
   let referred = 0;
