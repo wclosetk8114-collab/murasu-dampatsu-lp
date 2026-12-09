@@ -208,6 +208,12 @@ ${plans.includes("12/20 オンライン対談（瞑想）") ? `<div style="borde
 <a href="https://lin.ee/qWZuRXs" style="display:inline-block;margin-top:10px;background:#06c755;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">公式LINEに登録する</a><br>
 <small>https://lin.ee/qWZuRXs</small>
 </div>
+${plans.some((p) => p.startsWith("12/21")) ? "" : `<div style="border:2px solid #b8963e;background:#fbf8f1;padding:16px 20px;margin:16px 0">
+<b>翌日 12/21（月）は「虚点」へ</b><br>
+12/20で聞いた瞑想と虚次元の話を、自分の仕事・お金・人間関係にどう形として落とすか。村主悠真 × つっちーの対談と交流会で、2027年の一歩まで言葉にします。<br>
+18:00〜21:00／東京都内の会場・オンライン（アーカイブあり）<br>
+<a href="${SITE}/#apply" style="display:inline-block;margin-top:10px;background:#16305a;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">12/21の詳細・お申し込み</a>
+</div>`}
 <div style="border:1px solid #9cc6ee;background:#eef5fc;padding:16px 20px;margin:16px 0">
 <b>瞑想コミュニティ「くう（KUU）」のご紹介</b><br>
 静けさにもどる。視座が、ひらく。<br>
