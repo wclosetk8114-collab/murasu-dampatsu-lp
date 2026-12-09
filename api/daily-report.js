@@ -21,6 +21,10 @@ function buildText(s, rem, real) {
     `・オンライン ${kyO}名`,
     `・アーカイブのみ ${n(r, "12/21 虚点（アーカイブのみ）")}名`,
     ``,
+    `■ 12/20 オンライン対談（瞑想）　合計 ${n(r, "12/20 オンライン対談（瞑想）") + n(r, "12/20 オンライン対談（瞑想・アーカイブのみ）")}名（前日比 +${n(r, "12/20 オンライン対談（瞑想）", "new24") + n(r, "12/20 オンライン対談（瞑想・アーカイブのみ）", "new24")}）`,
+    `・当日参加 ${n(r, "12/20 オンライン対談（瞑想）")}名`,
+    `・アーカイブのみ ${n(r, "12/20 オンライン対談（瞑想・アーカイブのみ）")}名`,
+    ``,
     SITE,
   ];
   return lines.filter((l, i) => l !== `` || lines[i - 1] !== ``).join("\n").trim();
@@ -46,7 +50,7 @@ module.exports = async (req, res) => {
     via = r.ok ? "line" : "line_error_" + r.status;
   }
   if (via !== "line") {
-    const ok = await sendMail([process.env.NOTIFY_TO || "w.closet.k8114@gmail.com"], "【毎朝の報告】12/21 虚点 申し込み状況",
+    const ok = await sendMail([process.env.NOTIFY_TO || "w.closet.k8114@gmail.com"], "【毎朝の報告】12/21 虚点・12/20 対談 申し込み状況",
       `<pre style="font-family:sans-serif;font-size:14px;line-height:1.8;white-space:pre-wrap">${text.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]))}</pre>`).catch(() => false);
     via = via + (ok ? "+mail" : "+mail_error");
   }

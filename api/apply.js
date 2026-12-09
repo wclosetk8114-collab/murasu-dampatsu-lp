@@ -10,6 +10,7 @@ const LABEL = {
   "11/4 オンライン対談": "11/4（水）20:00〜 オンライン対談【オンライン参加・Zoom】",
   "11/4 対談アーカイブ": "11/4 オンライン対談 アーカイブ【オンライン視聴】",
   "12/20 オンライン対談（瞑想）": "12/20（日）21:30〜 オンライン対談（テーマ：瞑想）【オンライン参加・Zoom】",
+  "12/20 オンライン対談（瞑想・アーカイブのみ）": "12/20（日）オンライン対談（テーマ：瞑想）アーカイブのみ【アーカイブ視聴】",
   "11/27 講演会（アーカイブのみ）": "11/27（金）講演会 アーカイブのみ【アーカイブ視聴】",
   "12/21 虚点（アーカイブのみ）": "12/21（月）虚点 アーカイブのみ【アーカイブ視聴】",
   "11/27 講演会": "11/27（金）講演会のみ【会場参加・東京都内】",
@@ -107,6 +108,7 @@ module.exports = async (req, res) => {
   if (plans.some((p) => PASSES.includes(p)) && plans.some((p) => p.startsWith("11/27") || p.startsWith("12/21"))) return res.status(400).json({ error: "input" });
   if (plans.filter((p) => p.startsWith("11/27")).length > 1) return res.status(400).json({ error: "input" });
   if (plans.filter((p) => p.startsWith("12/21")).length > 1) return res.status(400).json({ error: "input" });
+  if (plans.filter((p) => p.startsWith("12/20")).length > 1) return res.status(400).json({ error: "input" });
   const student = !!b.student, pair_student = pair && !!b.pair_student;
   // 定員チェック（セット30名・虚点会場25名）
   const need = pair ? 2 : 1;
@@ -189,12 +191,13 @@ ${plans.includes("11/4 オンライン対談") ? `<div style="border:2px solid #
 <small>${ZOOM_1104}</small><br>
 <small>ミーティングID：817 1100 0222</small>
 </div>` : ""}
-${plans.includes("12/20 オンライン対談（瞑想）") ? `<div style="border:2px solid #06c755;background:#f3fcf6;padding:16px 20px;margin:16px 0">
-<b>12/20（日）21:30〜 オンライン対談（瞑想）のZoom URLについて</b><br>
-ZoomのURLは公式LINEでお送りします。<br>
+${plans.some((p) => p.startsWith("12/20")) ? `<div style="border:2px solid #06c755;background:#f3fcf6;padding:16px 20px;margin:16px 0">
+<b>12/20（日）21:30〜 オンライン対談（瞑想）について</b><br>
+ZoomのURL（アーカイブのみの方は、対談のあとに動画）を公式LINEでお送りします。<br>
 ①下のボタンから公式LINEに登録<br>
 ②LINEで<b>「12/20」</b>と送る<br>
 → ZoomのURLが届きます（すでに登録している方は②だけでOKです）<br>
+<b>公式LINE特典：瞑想タイプ診断</b>（4つの質問で、あなたに合う瞑想のやり方がわかります）もお届けします。<br>
 <a href="https://lin.ee/qWZuRXs" style="display:inline-block;margin-top:10px;background:#06c755;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">公式LINEに登録する</a><br>
 <small>https://lin.ee/qWZuRXs</small>
 </div>` : ""}
