@@ -9,6 +9,7 @@ const ZOOM_1104 = "https://us06web.zoom.us/j/81711000222?pwd=lUX2jfPKkPvRgav3HQf
 const LABEL = {
   "11/4 オンライン対談": "11/4（水）20:00〜 オンライン対談【オンライン参加・Zoom】",
   "11/4 対談アーカイブ": "11/4 オンライン対談 アーカイブ【オンライン視聴】",
+  "12/20 オンライン対談（瞑想）": "12/20（日）21:30〜 オンライン対談（テーマ：瞑想）【オンライン参加・Zoom】",
   "11/27 講演会（アーカイブのみ）": "11/27（金）講演会 アーカイブのみ【アーカイブ視聴】",
   "12/21 虚点（アーカイブのみ）": "12/21（月）虚点 アーカイブのみ【アーカイブ視聴】",
   "11/27 講演会": "11/27（金）講演会のみ【会場参加・東京都内】",
@@ -187,6 +188,12 @@ ${plans.includes("11/4 オンライン対談") ? `<div style="border:2px solid #
 <a href="${ZOOM_1104}" style="display:inline-block;margin-top:10px;background:#2d8cff;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">Zoomに参加する</a><br>
 <small>${ZOOM_1104}</small><br>
 <small>ミーティングID：817 1100 0222</small>
+</div>` : ""}
+${plans.includes("12/20 オンライン対談（瞑想）") ? `<div style="border:2px solid #06c755;background:#f3fcf6;padding:16px 20px;margin:16px 0">
+<b>12/20（日）21:30〜 オンライン対談（瞑想）のZoom URLについて</b><br>
+ZoomのURLは公式LINEでお送りします。下のボタンから登録してください。<br>
+<a href="https://lin.ee/qWZuRXs" style="display:inline-block;margin-top:10px;background:#06c755;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">公式LINEに登録する</a><br>
+<small>https://lin.ee/qWZuRXs</small>
 </div>` : ""}
 <div style="border:1px solid #06c755;background:#f3fcf6;padding:16px 20px;margin:16px 0">
 <b>LINEオープンチャットにご参加ください</b><br>
