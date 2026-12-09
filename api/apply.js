@@ -191,8 +191,10 @@ ${plans.includes("11/4 オンライン対談") ? `<div style="border:2px solid #
 </div>` : ""}
 ${plans.includes("12/20 オンライン対談（瞑想）") ? `<div style="border:2px solid #06c755;background:#f3fcf6;padding:16px 20px;margin:16px 0">
 <b>12/20（日）21:30〜 オンライン対談（瞑想）のZoom URLについて</b><br>
-ZoomのURLは公式LINEでお送りします。下のボタンから登録してください。<br>
-すでに登録している方は、LINEで「12/20」と送ってください。<br>
+ZoomのURLは公式LINEでお送りします。<br>
+①下のボタンから公式LINEに登録<br>
+②LINEで<b>「12/20」</b>と送る<br>
+→ ZoomのURLが届きます（すでに登録している方は②だけでOKです）<br>
 <a href="https://lin.ee/qWZuRXs" style="display:inline-block;margin-top:10px;background:#06c755;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">公式LINEに登録する</a><br>
 <small>https://lin.ee/qWZuRXs</small>
 </div>` : ""}
