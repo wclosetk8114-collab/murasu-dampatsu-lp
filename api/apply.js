@@ -215,11 +215,11 @@ ${plans.some((p) => p.startsWith("12/21")) ? "" : `<div style="border:2px solid 
 <a href="${SITE}/#apply" style="display:inline-block;margin-top:10px;background:#16305a;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">12/21の詳細・お申し込み</a>
 </div>`}
 <div style="border:1px solid #9cc6ee;background:#eef5fc;padding:16px 20px;margin:16px 0">
-<b>瞑想コミュニティ「くう（KUU）」のご紹介</b><br>
+<b>瞑想アプリ × コミュニティ「くう（KUU）」</b><br>
 静けさにもどる。視座が、ひらく。<br>
-毎日の瞑想で余計な思考を手放し、月1回の思想講座で、ものの見方をひろげる会員制コミュニティです。<br>
-毎日の瞑想タイマーと記録、仲間との瞑想、LINEのお知らせで、ひとりより続けやすくしています。<br>
-<a href="https://meisou-community.vercel.app/" style="display:inline-block;margin-top:10px;background:#3b6db5;color:#fff;text-decoration:none;padding:10px 22px;border-radius:999px">くう（KUU）をのぞいてみる</a><br>
+毎日の瞑想タイマーと記録、瞑想するほど育つ竜など、アプリとしてひとりで気軽に使えます。無料ではじめられます。<br>
+仲間と一緒に続けたくなったら、みんなでの瞑想や月1回の思想講座など、コミュニティにも参加できます。<br>
+<a href="https://meisou-community.vercel.app/" style="display:inline-block;margin-top:10px;background:#3b6db5;color:#fff;text-decoration:none;padding:10px 22px;border-radius:999px">くう（KUU）を無料でつかってみる</a><br>
 <small>https://meisou-community.vercel.app/</small>
 </div>` : ""}
 ${plans.some((p) => !p.startsWith("12/20")) ? `<div style="border:1px solid #06c755;background:#f3fcf6;padding:16px 20px;margin:16px 0">
