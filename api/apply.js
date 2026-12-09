@@ -5,6 +5,7 @@ const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 const MAIL_FROM = process.env.MAIL_FROM || "村主悠真×つっちー 講演会事務局 <hello@musubi-kakeizu.com>";
 const NOTIFY_TO = process.env.NOTIFY_TO || "w.closet.k8114@gmail.com";
 const REPLY_TO = process.env.REPLY_TO || "kyoten.zimukyoku@gmail.com";
+const ZOOM_1220 = "https://us06web.zoom.us/j/81769078695?pwd=F92kUYXQwSfg7oG3SN5JXbsH6yJbo5.1";
 const ZOOM_1104 = "https://us06web.zoom.us/j/81711000222?pwd=lUX2jfPKkPvRgav3HQfdDtWaMmBuja.1";
 const LABEL = {
   "11/4 オンライン対談": "11/4（水）20:00〜 オンライン対談【オンライン参加・Zoom】",
@@ -191,15 +192,29 @@ ${plans.includes("11/4 オンライン対談") ? `<div style="border:2px solid #
 <small>${ZOOM_1104}</small><br>
 <small>ミーティングID：817 1100 0222</small>
 </div>` : ""}
-${plans.some((p) => p.startsWith("12/20")) ? `<div style="border:2px solid #06c755;background:#f3fcf6;padding:16px 20px;margin:16px 0">
-<b>12/20（日）21:30〜 オンライン対談（瞑想）について</b><br>
-ZoomのURL（アーカイブのみの方は、対談のあとに動画）を公式LINEでお送りします。<br>
-①下のボタンから公式LINEに登録<br>
-②LINEで<b>「12/20」</b>と送る<br>
-→ ZoomのURLが届きます（すでに登録している方は②だけでOKです）<br>
-<b>公式LINE特典：瞑想タイプ診断</b>（4つの質問で、あなたに合う瞑想のやり方がわかります）もお届けします。<br>
+${plans.includes("12/20 オンライン対談（瞑想）") ? `<div style="border:2px solid #2d8cff;background:#f2f8ff;padding:16px 20px;margin:16px 0">
+<b>12/20（日）21:30〜 瞑想オンライン対談の参加URL（Zoom）</b><br>
+当日はこちらから入室してください。<br>
+<a href="${ZOOM_1220}" style="display:inline-block;margin-top:10px;background:#2d8cff;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">Zoomに参加する</a><br>
+<small>${ZOOM_1220}</small><br>
+<small>ミーティングID：817 6907 8695／パスコード：536387</small><br>
+<small>当日参加の方にも、あとからアーカイブをお送りします。</small>
+</div>` : ""}${plans.includes("12/20 オンライン対談（瞑想・アーカイブのみ）") ? `<div style="border:2px solid #2d8cff;background:#f2f8ff;padding:16px 20px;margin:16px 0">
+<b>12/20（日）瞑想オンライン対談 アーカイブについて</b><br>
+対談のあと、アーカイブ（録画）のURLをこのメールアドレスにお送りします。
+</div>` : ""}${plans.some((p) => p.startsWith("12/20")) ? `<div style="border:2px solid #06c755;background:#f3fcf6;padding:16px 20px;margin:16px 0">
+<b>公式LINE特典：瞑想タイプ診断</b><br>
+4つの質問で、あなたに合う瞑想のやり方がわかります。<br>公式LINEに登録すると、診断のページが届きます。<br>
 <a href="https://lin.ee/qWZuRXs" style="display:inline-block;margin-top:10px;background:#06c755;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">公式LINEに登録する</a><br>
 <small>https://lin.ee/qWZuRXs</small>
+</div>
+<div style="border:1px solid #9cc6ee;background:#eef5fc;padding:16px 20px;margin:16px 0">
+<b>瞑想コミュニティ「くう（KUU）」のご紹介</b><br>
+静けさにもどる。視座が、ひらく。<br>
+毎日の瞑想で余計な思考を手放し、月1回の思想講座で、ものの見方をひろげる会員制コミュニティです。<br>
+毎日の瞑想タイマーと記録、仲間との瞑想、LINEのお知らせで、ひとりより続けやすくしています。<br>
+<a href="https://meisou-community.vercel.app/" style="display:inline-block;margin-top:10px;background:#3b6db5;color:#fff;text-decoration:none;padding:10px 22px;border-radius:999px">くう（KUU）をのぞいてみる</a><br>
+<small>https://meisou-community.vercel.app/</small>
 </div>` : ""}
 <div style="border:1px solid #06c755;background:#f3fcf6;padding:16px 20px;margin:16px 0">
 <b>LINEオープンチャットにご参加ください</b><br>
