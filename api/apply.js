@@ -10,8 +10,8 @@ const ZOOM_1104 = "https://us06web.zoom.us/j/81711000222?pwd=lUX2jfPKkPvRgav3HQf
 const LABEL = {
   "11/4 オンライン対談": "11/4（水）20:00〜 オンライン対談【オンライン参加・Zoom】",
   "11/4 対談アーカイブ": "11/4 オンライン対談 アーカイブ【オンライン視聴】",
-  "12/20 オンライン対談（瞑想）": "12/20（日）21:30〜 オンライン対談（テーマ：瞑想）【オンライン参加・Zoom】",
-  "12/20 オンライン対談（瞑想・アーカイブのみ）": "12/20（日）オンライン対談（テーマ：瞑想）アーカイブのみ【アーカイブ視聴】",
+  "12/20 オンライン対談（瞑想）": "12/20（日）21:30〜 オンライン対談「なぜあの人は、迷わず願いを叶えていくのか。」（瞑想×虚次元）【オンライン参加・Zoom】",
+  "12/20 オンライン対談（瞑想・アーカイブのみ）": "12/20（日）オンライン対談「なぜあの人は、迷わず願いを叶えていくのか。」（瞑想×虚次元）アーカイブのみ【アーカイブ視聴】",
   "11/27 講演会（アーカイブのみ）": "11/27（金）講演会 アーカイブのみ【アーカイブ視聴】",
   "12/21 虚点（アーカイブのみ）": "12/21（月）虚点 アーカイブのみ【アーカイブ視聴】",
   "11/27 講演会": "11/27（金）講演会のみ【会場参加・東京都内】",
@@ -193,14 +193,14 @@ ${plans.includes("11/4 オンライン対談") ? `<div style="border:2px solid #
 <small>ミーティングID：817 1100 0222</small>
 </div>` : ""}
 ${plans.includes("12/20 オンライン対談（瞑想）") ? `<div style="border:2px solid #2d8cff;background:#f2f8ff;padding:16px 20px;margin:16px 0">
-<b>12/20（日）21:30〜 瞑想オンライン対談の参加URL（Zoom）</b><br>
+<b>12/20（日）21:30〜 オンライン対談「なぜあの人は、迷わず願いを叶えていくのか。」の参加URL（Zoom）</b><br>
 当日はこちらから入室してください。<br>
 <a href="${ZOOM_1220}" style="display:inline-block;margin-top:10px;background:#2d8cff;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">Zoomに参加する</a><br>
 <small>${ZOOM_1220}</small><br>
 <small>ミーティングID：817 6907 8695／パスコード：536387</small><br>
 <small>当日参加の方にも、あとからアーカイブをお送りします。</small>
 </div>` : ""}${plans.includes("12/20 オンライン対談（瞑想・アーカイブのみ）") ? `<div style="border:2px solid #2d8cff;background:#f2f8ff;padding:16px 20px;margin:16px 0">
-<b>12/20（日）瞑想オンライン対談 アーカイブについて</b><br>
+<b>12/20（日）オンライン対談「なぜあの人は、迷わず願いを叶えていくのか。」アーカイブについて</b><br>
 対談のあと、アーカイブ（録画）のURLをこのメールアドレスにお送りします。
 </div>` : ""}${plans.some((p) => p.startsWith("12/20")) ? `<div style="border:2px solid #06c755;background:#f3fcf6;padding:16px 20px;margin:16px 0">
 <b>公式LINE特典：瞑想タイプ診断</b><br>
