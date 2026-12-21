@@ -144,6 +144,36 @@ async function zoomMail(to, name) {
 <p>当日お会いできるのを楽しみにしています。</p><p>つっちー（結び）</p></div>`, [NOTIFY_TO]);
 }
 
+// 12/21 虚点：支払いが確認できたら、会場住所とZoom URLを自動で送る（1回だけ、12/21 21時まで）
+const ZOOM_1221 = "https://us06web.zoom.us/j/88200271510?pwd=XFQiZVf0lPTAvB1v0N25w5fqqRlGWD.1";
+const has1221Live = (labels) => String(labels || "").split(" / ").some((l) => (l.includes("12/21") || l.includes("通し券")) && !l.includes("アーカイブ視聴"));
+async function send1221(s) {
+  const m = s.metadata || {};
+  if (m.z1221_sent === "yes" || !has1221Live(m.plans)) return;
+  if (Date.now() > new Date("2026-12-21T21:00:00+09:00").getTime()) return;
+  await stripe("POST", "checkout/sessions/" + encodeURIComponent(s.id), { "metadata[z1221_sent]": "yes" });
+  const to = [s.customer_email || (s.customer_details && s.customer_details.email)].concat(m.pair_email ? [m.pair_email] : []).filter(Boolean);
+  if (to.length) await mail1221(to, m.name || "");
+}
+async function mail1221(to, name) {
+  return sendMail(to, "【12/21（月）18:00〜】虚点｜村主悠真 × つっちー 対談のご案内（会場・Zoom URL）",
+    `<div style="font-family:sans-serif;line-height:1.9;color:#2a2f3a;max-width:560px">
+<p>${esc(name)} 様</p>
+<p>こんにちは、つっちーです☺️<br>お申し込みありがとうございます。12/21（月）「虚点｜虚次元×現実創造」のご案内をお送りします。</p>
+<div style="border:1px solid #d8cdb6;padding:16px 20px;margin:16px 0">
+<b>■ スケジュール</b><br>17:45　開場<br>18:00　村主悠真 × つっちー 対談<br>19:30　交流会（村主さんとグループごとに交流・質問ができます）<br>21:00　終了
+</div>
+<div style="border:1px solid #d8cdb6;padding:16px 20px;margin:16px 0">
+<b>■ 会場（会場でご参加の方）</b><br>東邦深澤ビル 2階（エレベーターあり）<br>東京都文京区湯島2-2-1<br><a href="https://maps.app.goo.gl/QcYB8y4BGE8WJSKBA">Googleマップで見る</a>
+</div>
+<div style="border:2px solid #2d8cff;background:#f2f8ff;padding:16px 20px;margin:16px 0">
+<b>■ Zoom（オンラインでご参加の方）</b><br>
+<a href="${ZOOM_1221}" style="display:inline-block;margin-top:10px;background:#2d8cff;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">Zoomに参加する</a><br>
+<small>${ZOOM_1221}</small><br>ミーティングID：882 0027 1510<br>パスコード：586033<br><small>※アーカイブは後日お送りします。</small>
+</div>
+<p>それでは、お会いできるのを楽しみにしております☺️</p><p>つっちー</p></div>`, [NOTIFY_TO]);
+}
+
 // 11/27講演会のアーカイブ（アーカイブのみ購入）：支払い確認後にYouTubeのURLを自動で送る（1回だけ）
 const ARCH1127_URL = "https://youtube.com/watch?v=-q7l9bw3zdI";
 const has1127Arch = (labels) => String(labels || "").split(" / ").some((l) => l.includes("11/27") && l.includes("アーカイブ視聴"));
@@ -179,6 +209,7 @@ async function confirmSession(sessionId) {
   await rpc("adm_mark_paid", { p_session: sessionId });
   await sendArchive(s).catch(() => {});
   await sendZoom(s).catch(() => {});
+  await send1221(s).catch(() => {});
   await send1127Archive(s).catch(() => {});
   return true;
 }
@@ -248,4 +279,4 @@ async function runPairRefunds() {
   return done;
 }
 
-module.exports = { zoomMail, PAIR_OFF, normN, runPairRefunds, refOff, noReward, archiveMail, ARCH, ARCH_PRICE, SB, SB_KEY, SITE, PRICES, HALF, LIMITS, PASSES, NEEDS, remaining, isEarly, EARLY_OFF, lectureValue, yen, esc, person, rpc, stripe, sendMail, confirmSession, runReferralRefunds };
+module.exports = { mail1221, zoomMail, PAIR_OFF, normN, runPairRefunds, refOff, noReward, archiveMail, ARCH, ARCH_PRICE, SB, SB_KEY, SITE, PRICES, HALF, LIMITS, PASSES, NEEDS, remaining, isEarly, EARLY_OFF, lectureValue, yen, esc, person, rpc, stripe, sendMail, confirmSession, runReferralRefunds };
