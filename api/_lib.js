@@ -202,6 +202,55 @@ async function archive1127Mail(to, name) {
 <p>つっちー（結び）</p></div>`, [NOTIFY_TO]);
 }
 
+// 12/21 虚点のアーカイブ（アーカイブのみ購入）：支払い確認後に、アーカイブ・資料・関連リンクを自動で送る（1回だけ）
+const ARCH1221_URL = "https://us06web.zoom.us/rec/share/dcmrgx00tBY9qPDw_NAwtReon1q5B-O2G0686vxmtn0JeTW-QhSx-WLJUhf8u00.bUYmGbsjyMNczrMQ";
+const ARCH1221_PASS = "2Q53Q?zr";
+const SLIDES1221 = "https://docs.google.com/presentation/d/1pf__1J4B4fp1kZ6qQ-0P6gxkJatz6ZIO/edit?usp=drivesdk&ouid=112145790981549085637&rtpof=true&sd=true";
+const has1221Arch = (labels) => String(labels || "").split(" / ").some((l) => l.includes("12/21") && l.includes("アーカイブ視聴"));
+async function send1221Archive(s) {
+  const m = s.metadata || {};
+  if (m.arch1221_sent === "yes" || !has1221Arch(m.plans)) return;
+  if ((s.created || 0) * 1000 < new Date("2026-12-22T17:39:00+09:00").getTime()) return; // それ以前の購入者には手動で送付済み
+  await stripe("POST", "checkout/sessions/" + encodeURIComponent(s.id), { "metadata[arch1221_sent]": "yes" });
+  const to = [s.customer_email || (s.customer_details && s.customer_details.email)].concat(m.pair_email ? [m.pair_email] : []).filter(Boolean);
+  if (to.length) await archive1221Mail(to, m.name || "");
+}
+const L1221 = [
+  ["村主悠真 講義アーカイブ", "これまでの対談・講義を、まとめて学びたい方へ。", "https://archive.yuma-muranushi.jp/"],
+  ["Λ瞑想・θ回廊", "村主さんの瞑想を、さらに深く学びたい方へ。", "https://iii-iii.com/la-th/"],
+  ["つっちー × 村主㊙プロジェクト", "やりたいことも、ビジョンも、形にする。<br>やりたいことやビジョンはあるけれど、どう形にして、マネタイズにつなげればいいかはまだ見えていない。そんな方のための、2ヶ月限定のオンラインプログラムです。<br>月1回の村主悠真さんのミニグルコンで視座を引き上げ、毎週のZoomでつっちーが具体的な動き方をお伝えします。<br>ひとりではなく、仲間と共に。助け合いながら成長できる2ヶ月です。", "https://business-bootcamp-theta.vercel.app/"],
+  ["虚点・講演会 公式LINE", "全国の開催情報や村主関連情報を配信しています。", "https://lin.ee/PJS8mvNW"],
+  ["村主悠真 公式YouTube", "動画で村主さんのお話に触れたい方へ。", "https://youtu.be/A8_ahHcLG1Y?si=hSzRYUt3I7mxv4r5"],
+  ["虚次元メディア『視座プラス』", "村主さんの視点や考えを、記事で読みたい方へ。", "https://iii-iii.com/i.media/"],
+  ["村主悠真 論文サイト", "思想や理論を、さらに深く知りたい方へ。", "https://iii-iii.com/i.fragmenta/"],
+  ["iPeace｜世界平和ブランド", "", "https://iii-iii.com/i.peace/"],
+  ["遺言プロジェクト", "プロジェクトの詳細はこちら。", "https://iii-iii.com/i.media/yuma-suguri-last-words/"],
+  ["瞑想アプリ × コミュニティ「くう（KUU）」", "対談を聞いて「瞑想をやってみたい」と思ったら、今日から始められます。<br>毎日の瞑想タイマーと記録など、アプリとしてひとりで気軽に使えます。", "https://meisou-community.vercel.app/"],
+];
+async function archive1221Mail(to, name) {
+  const nums = "①②③④⑤⑥⑦⑧⑨⑩";
+  const links = L1221.map(([t, d, u], i) => `<p>${nums[i]} ${t}<br>${d ? d + "<br>" : ""}<a href="${u.replace(/&/g, "&amp;")}">${u.replace(/&/g, "&amp;")}</a></p>`).join("");
+  return sendMail(to, "【アーカイブのご案内】12/21 虚点｜村主悠真 × つっちー 対談",
+    `<div style="font-family:sans-serif;line-height:1.9;color:#2a2f3a;max-width:560px">
+<p>${esc(name)} 様</p>
+<p>こんにちは、つっちーです☺️<br>お申し込みいただき、ありがとうございます。お支払いを確認しました。<br>12/21「虚点｜虚次元×現実創造」のアーカイブをお届けします。</p>
+<p>また、虚点の事務局、そして虚次元メディアの管理人として、約1年活動させていただきました。<br>この1年で、たくさんの方と出会い、私自身も成長・進化させていただく機会をたくさんいただきました。<br>出会えた皆さま、本当にありがとうございます！</p>
+<p>聞いて終わりにせず、気づきを一つでも、日々の選択や行動にいかしてもらえたらうれしいです🌿</p>
+<div style="border:2px solid #b8963e;background:#fbf8f1;padding:16px 20px;margin:16px 0">
+<b>■ アーカイブ（取り急ぎ版・約1時間40分）</b><br>
+まずは取り急ぎ、録画をお送りします。編集したものは、できしだいあらためてお送りします。<br>
+<a href="${ARCH1221_URL}" style="display:inline-block;margin-top:10px;background:#16305a;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">アーカイブを見る</a><br>
+<small>${ARCH1221_URL}</small><br>パスコード：${esc(ARCH1221_PASS)}
+</div>
+<div style="border:1px solid #d8cdb6;padding:16px 20px;margin:16px 0">
+<b>■ 当日の資料</b><br><a href="${SLIDES1221.replace(/&/g, "&amp;")}">資料を開く</a>
+</div>
+<p><small>※ アーカイブと資料は、お申し込みいただいた方だけのご案内です。ほかの方への共有はご遠慮ください。</small></p>
+<p><b>■ さらに学びを深めたい方へ</b></p>
+${links}
+<p>あらためて、ありがとうございました。<br>またどこかでお会いできるのを楽しみにしています☺️</p><p>つっちー</p></div>`, [NOTIFY_TO]);
+}
+
 // 決済済みかStripeに確認して、済んでいればDBに記録
 async function confirmSession(sessionId) {
   const s = await stripe("GET", "checkout/sessions/" + encodeURIComponent(sessionId));
@@ -211,6 +260,7 @@ async function confirmSession(sessionId) {
   await sendZoom(s).catch(() => {});
   await send1221(s).catch(() => {});
   await send1127Archive(s).catch(() => {});
+  await send1221Archive(s).catch(() => {});
   return true;
 }
 

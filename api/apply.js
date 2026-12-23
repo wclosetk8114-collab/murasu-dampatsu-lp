@@ -112,6 +112,8 @@ module.exports = async (req, res) => {
   if (plans.filter((p) => p.startsWith("12/20")).length > 1) return res.status(400).json({ error: "input" });
   // 12/20は開催終了（アーカイブはくう公式LINEでプレゼント）
   if (plans.some((p) => p.startsWith("12/20"))) return res.status(400).json({ error: "closed" });
+  // 2026-12-23 12/21虚点は開催終了：会場・オンライン・通し券は受け付けない（アーカイブのみ可）
+  if (plans.some((p) => p === "12/21 虚点" || p === "12/21 虚点（オンライン）" || PASSES.includes(p))) return res.status(400).json({ error: "closed" });
   const student = !!b.student, pair_student = pair && !!b.pair_student;
   // 定員チェック（セット30名・虚点会場25名）
   const need = pair ? 2 : 1;
