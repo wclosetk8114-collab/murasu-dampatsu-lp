@@ -203,7 +203,7 @@ async function archive1127Mail(to, name) {
 }
 
 // 12/21 虚点のアーカイブ（アーカイブのみ購入）：支払い確認後に、アーカイブ・資料・関連リンクを自動で送る（1回だけ）
-const ARCH1221_URL = "https://us06web.zoom.us/rec/share/dcmrgx00tBY9qPDw_NAwtReon1q5B-O2G0686vxmtn0JeTW-QhSx-WLJUhf8u00.bUYmGbsjyMNczrMQ";
+const ARCH1221_URL = "https://youtu.be/hLJAN3r9cVo";
 const ARCH1221_PASS = "2Q53Q?zr";
 const SLIDES1221 = "https://docs.google.com/presentation/d/1pf__1J4B4fp1kZ6qQ-0P6gxkJatz6ZIO/edit?usp=drivesdk&ouid=112145790981549085637&rtpof=true&sd=true";
 const has1221Arch = (labels) => String(labels || "").split(" / ").some((l) => l.includes("12/21") && l.includes("アーカイブ視聴"));
@@ -237,10 +237,9 @@ async function archive1221Mail(to, name) {
 <p>また、虚点の事務局、そして虚次元メディアの管理人として、約1年活動させていただきました。<br>この1年で、たくさんの方と出会い、私自身も成長・進化させていただく機会をたくさんいただきました。<br>出会えた皆さま、本当にありがとうございます！</p>
 <p>聞いて終わりにせず、気づきを一つでも、日々の選択や行動にいかしてもらえたらうれしいです🌿</p>
 <div style="border:2px solid #b8963e;background:#fbf8f1;padding:16px 20px;margin:16px 0">
-<b>■ アーカイブ（取り急ぎ版・約1時間40分）</b><br>
-まずは取り急ぎ、録画をお送りします。編集したものは、できしだいあらためてお送りします。<br>
+<b>■ アーカイブ</b><br>
 <a href="${ARCH1221_URL}" style="display:inline-block;margin-top:10px;background:#16305a;color:#fff;text-decoration:none;padding:10px 22px;border-radius:2px">アーカイブを見る</a><br>
-<small>${ARCH1221_URL}</small><br>パスコード：${esc(ARCH1221_PASS)}
+<small>${ARCH1221_URL}</small>
 </div>
 <div style="border:1px solid #d8cdb6;padding:16px 20px;margin:16px 0">
 <b>■ 当日の資料</b><br><a href="${SLIDES1221.replace(/&/g, "&amp;")}">資料を開く</a>
